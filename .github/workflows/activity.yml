@@ -1,0 +1,23 @@
+name: activity
+
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empty commits
+        run: |
+          git config user.name "Daniel Palma"
+          git config user.email "danieljpm554@gmail.com"
+          for i in 1 2 3; do
+            git commit --allow-empty -m "chore: daily maintenance"
+          done
+          git push
